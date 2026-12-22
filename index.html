@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Omar &amp; Liz | Nuestra Boda</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Tipografías editoriales de lujo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            crema: {
+              50: '#FDFBF7',
+              100: '#F7F3EB',
+              200: '#EFE8D8',
+              300: '#E2D6BC',
+            },
+            champagne: {
+              300: '#DEC592',
+              400: '#C5A059',
+              500: '#B08A43',
+              600: '#8F6C2E',
+            },
+            oliva: {
+              300: '#9BA692',
+              400: '#76826C',
+              500: '#5B6652',
+              600: '#464F3F',
+            },
+            carbon: {
+              700: '#3D3B38',
+              800: '#2A2825',
+              900: '#1A1917',
+            }
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            editorial: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Montserrat"', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FDFBF7;
+      color: #2A2825;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    .font-serif-luxury {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    .font-editorial {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    .divider-gold {
+      height: 1px;
+      background: linear-gradient(90deg, rgba(197,160,89,0) 0%, rgba(197,160,89,0.75) 50%, rgba(197,160,89,0) 100%);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeUp 0.9s ease-out forwards;
+    }
+
+    @keyframes slowZoom {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.06); }
+    }
+    .hero-bg-zoom {
+      animation: slowZoom 22s ease-in-out infinite alternate;
+    }
+
+    .modal-backdrop {
+      backdrop-filter: blur(6px);
+      background-color: rgba(26, 25, 23, 0.75);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-champagne-400 selection:text-white overflow-x-hidden">
+
+  <!-- ==================== SISTEMA DE NOTIFICACIONES (TOAST) ==================== -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
+
+  <!-- ========================================================================= -->
+  <!-- VISTA 1: INVITACIÓN DIGITAL DE BODA (EXCLUSIVA OMAR & LIZ)                -->
+  <!-- ========================================================================= -->
+  <main id="invitation-view" class="w-full">
+
+    <!-- 1. PORTADA HERO EDITORIAL -->
+    <header class="relative w-full min-h-[100svh] flex items-center justify-center overflow-hidden bg-carbon-900">
+      <img id="hero-image" src="" alt="Omar y Liz" class="absolute inset-0 w-full h-full object-cover hero-bg-zoom opacity-75" onerror="this.src='https://placehold.co/1200x1600/2A2825/C5A059?text=Omar+%26+Liz'">
+      <div class="absolute inset-0 bg-gradient-to-b from-carbon-900/55 via-carbon-900/25 to-carbon-900/80"></div>
+
+      <div class="relative z-10 text-center px-6 max-w-3xl mx-auto animate-fade-up">
+        <p class="text-champagne-300 text-xs sm:text-sm tracking-[0.35em] uppercase mb-4 font-light">
+          Nos casamos
+        </p>
+
+        <h1 class="font-serif-luxury text-6xl sm:text-7xl md:text-8xl text-crema-50 font-normal leading-tight tracking-wide mb-6 drop-shadow-sm">
+          Omar &amp; Liz
+        </h1>
+
+        <div class="w-24 h-px bg-champagne-400 mx-auto mb-6"></div>
+
+        <p id="hero-date" class="font-editorial text-xl sm:text-2xl text-crema-100 italic tracking-wider mb-10">
+          20 de Noviembre de 2027 · Morelia, Michoacán
+        </p>
+
+        <!-- Saludo personalizado si viene desde enlace de anfitrión -->
+        <div id="hero-guest-badge" class="hidden inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-carbon-900/60 border border-champagne-400/50 backdrop-blur-sm text-crema-50 text-xs tracking-wider mb-8">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5 text-champagne-400"></i>
+          <span id="hero-guest-badge-text">Invitación especial</span>
+        </div>
+
+        <div class="mt-4">
+          <a href="#rsvp-section" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-champagne-400 hover:bg-champagne-500 text-white text-xs tracking-[0.2em] uppercase transition-all shadow-lg shadow-carbon-900/40">
+            Confirmar Asistencia
+            <i data-lucide="arrow-down" class="w-3.5 h-3.5"></i>
+          </a>
+        </div>
+      </div>
+
+      <div class="absolute bottom-6 left-1/2 -translate-x-1/2 z-10 text-crema-200/70 animate-bounce">
+        <i data-lucide="chevron-down" class="w-5 h-5"></i>
+      </div>
+    </header>
+
+    <!-- 2. FRASE / CITA + CUENTA REGRESIVA -->
+    <section class="py-20 sm:py-24 px-6 bg-crema-50 text-center">
+      <div class="max-w-3xl mx-auto">
+        <p class="font-editorial text-2xl sm:text-3xl italic text-carbon-800 leading-relaxed mb-4">
+          “El amor no consiste en mirarse el uno al otro, sino en mirar juntos en la misma dirección.”
+        </p>
+        <p class="text-xs tracking-[0.22em] uppercase text-oliva-500 mb-14">
+          Con la bendición de Dios y de nuestros padres
+        </p>
+
+        <div class="divider-gold max-w-md mx-auto mb-12"></div>
+
+        <p class="text-[11px] tracking-[0.3em] uppercase text-champagne-500 font-medium mb-6">
+          Faltan tan solo
+        </p>
+
+        <div class="grid grid-cols-4 gap-3 sm:gap-6 max-w-lg mx-auto">
+          <div class="bg-white rounded-2xl p-4 sm:p-5 border border-crema-200 shadow-sm">
+            <span id="cd-days" class="block font-serif-luxury text-3xl sm:text-4xl text-carbon-800">00</span>
+            <span class="text-[10px] sm:text-[11px] tracking-widest uppercase text-oliva-400 mt-1 block">Días</span>
+          </div>
+          <div class="bg-white rounded-2xl p-4 sm:p-5 border border-crema-200 shadow-sm">
+            <span id="cd-hours" class="block font-serif-luxury text-3xl sm:text-4xl text-carbon-800">00</span>
+            <span class="text-[10px] sm:text-[11px] tracking-widest uppercase text-oliva-400 mt-1 block">Horas</span>
+          </div>
+          <div class="bg-white rounded-2xl p-4 sm:p-5 border border-crema-200 shadow-sm">
+            <span id="cd-minutes" class="block font-serif-luxury text-3xl sm:text-4xl text-carbon-800">00</span>
+            <span class="text-[10px] sm:text-[11px] tracking-widest uppercase text-oliva-400 mt-1 block">Min</span>
+          </div>
+          <div class="bg-white rounded-2xl p-4 sm:p-5 border border-crema-200 shadow-sm">
+            <span id="cd-seconds" class="block font-serif-luxury text-3xl sm:text-4xl text-champagne-500">00</span>
+            <span class="text-[10px] sm:text-[11px] tracking-widest uppercase text-oliva-400 mt-1 block">Seg</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOTOGRAFÍA EDITORIAL INTERCALADA -->
+    <section class="w-full max-w-5xl mx-auto px-4 sm:px-6 pb-20">
+      <div class="relative rounded-3xl overflow-hidden shadow-xl aspect-[16/10] sm:aspect-[21/9]">
+        <img id="editorial-photo-1" src="" alt="Fotografía destacada de Omar y Liz" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/1200x600/EFE8D8/8F6C2E?text=Omar+%26+Liz'">
+        <div class="absolute inset-0 bg-gradient-to-t from-carbon-900/50 via-transparent to-transparent flex items-end p-6 sm:p-10">
+          <p class="font-editorial italic text-xl sm:text-2xl text-crema-50">
+            Un capítulo nuevo comienza junto a las personas que más amamos.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. UBICACIONES: CEREMONIA & RECEPCIÓN -->
+    <section class="py-20 px-6 bg-crema-100/70">
+      <div class="max-w-5xl mx-auto">
+        <div class="text-center mb-14">
+          <span class="text-[11px] tracking-[0.3em] uppercase text-champagne-500 font-medium">¿Dónde &amp; Cuándo?</span>
+          <h2 class="font-serif-luxury text-3xl sm:text-4xl text-carbon-800 mt-2">Ubicaciones</h2>
+          <div class="divider-gold max-w-[120px] mx-auto mt-4"></div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-8">
+          <!-- Tarjeta Ceremonia -->
+          <div class="bg-white rounded-3xl p-8 sm:p-10 text-center border border-crema-200 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+            <div>
+              <div class="w-14 h-14 rounded-full bg-crema-100 text-champagne-500 flex items-center justify-center mx-auto mb-6">
+                <i data-lucide="church" class="w-7 h-7"></i>
+              </div>
+              <p class="text-[11px] tracking-[0.25em] uppercase text-oliva-500 mb-2">Ceremonia Religiosa</p>
+              <h3 id="ceremony-name" class="font-serif-luxury text-2xl text-carbon-800 mb-3">Templo de San Diego</h3>
+              <p id="ceremony-time" class="text-champagne-600 font-medium text-sm mb-3">17:00 HRS</p>
+              <p id="ceremony-address" class="text-sm text-carbon-700/80 leading-relaxed mb-8">
+                Calzada Fray Antonio de San Miguel s/n, Centro Histórico, Morelia, Michoacán.
+              </p>
+            </div>
+            <a id="ceremony-map-link" href="https://maps.google.com/?q=Templo+de+San+Diego+Morelia" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 w-full py-3.5 rounded-full border border-oliva-400 text-oliva-600 hover:bg-oliva-500 hover:text-white text-xs tracking-[0.2em] uppercase transition-all">
+              <i data-lucide="map-pin" class="w-4 h-4"></i>
+              Ver en Google Maps
+            </a>
+          </div>
+
+          <!-- Tarjeta Recepción -->
+          <div class="bg-white rounded-3xl p-8 sm:p-10 text-center border border-crema-200 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+            <div>
+              <div class="w-14 h-14 rounded-full bg-crema-100 text-champagne-500 flex items-center justify-center mx-auto mb-6">
+                <i data-lucide="wine" class="w-7 h-7"></i>
+              </div>
+              <p class="text-[11px] tracking-[0.25em] uppercase text-oliva-500 mb-2">Recepción</p>
+              <h3 id="reception-name" class="font-serif-luxury text-2xl text-carbon-800 mb-3">Jardín Hacienda El Rincón</h3>
+              <p id="reception-time" class="text-champagne-600 font-medium text-sm mb-3">19:30 HRS</p>
+              <p id="reception-address" class="text-sm text-carbon-700/80 leading-relaxed mb-8">
+                Av. Acueducto 1420, Chapultepec Norte, Morelia, Michoacán.
+              </p>
+            </div>
+            <a id="reception-map-link" href="https://maps.google.com/?q=Morelia+Michoacan" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 w-full py-3.5 rounded-full bg-oliva-500 hover:bg-oliva-600 text-white text-xs tracking-[0.2em] uppercase transition-all">
+              <i data-lucide="navigation" class="w-4 h-4"></i>
+              Ver en Google Maps
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CÓDIGO DE VESTIMENTA (VESTIDO DE GALA Y SMOKING EN SVG) -->
+    <section class="py-20 px-6 bg-crema-50">
+      <div class="max-w-4xl mx-auto text-center">
+        <span class="text-[11px] tracking-[0.3em] uppercase text-champagne-500 font-medium">Etiqueta</span>
+        <h2 class="font-serif-luxury text-3xl sm:text-4xl text-carbon-800 mt-2 mb-3">Código de Vestimenta</h2>
+        <div class="divider-gold max-w-[120px] mx-auto mb-8"></div>
+
+        <div class="bg-white rounded-3xl p-8 sm:p-12 border border-crema-200 shadow-sm">
+          <!-- Íconos SVG minimalistas: Vestido de gala & Traje / Smoking -->
+          <div class="flex items-center justify-center gap-8 sm:gap-12 mb-6">
+            <!-- Vestido de Gala -->
+            <div class="flex flex-col items-center gap-2">
+              <svg class="w-16 h-20 text-champagne-500" viewBox="0 0 64 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-label="Vestido de gala">
+                <path d="M24 8 C24 14 27 18 32 18 C37 18 40 14 40 8" />
+                <path d="M24 8 L20 12 L23 28 L41 28 L44 12 L40 8" />
+                <path d="M23 28 C16 44 10 60 8 72 L56 72 C54 60 48 44 41 28" />
+                <path d="M23 28 L41 28" />
+                <path d="M28 28 C25 44 21 60 19 72" stroke-opacity="0.45" />
+                <path d="M36 28 C39 44 43 60 45 72" stroke-opacity="0.45" />
+              </svg>
+              <span class="text-[10px] tracking-[0.2em] uppercase text-oliva-500">Vestido Largo</span>
+            </div>
+
+            <div class="h-14 w-px bg-crema-200"></div>
+
+            <!-- Traje / Smoking -->
+            <div class="flex flex-col items-center gap-2">
+              <svg class="w-16 h-20 text-carbon-800" viewBox="0 0 64 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-label="Traje o smoking">
+                <path d="M22 10 L32 18 L42 10" />
+                <path d="M22 10 L12 18 L8 50 L18 50 L20 34" />
+                <path d="M42 10 L52 18 L56 50 L46 50 L44 34" />
+                <path d="M20 34 L20 72 L44 72 L44 34" />
+                <path d="M24 12 L32 42 L40 12" />
+                <path d="M32 42 L32 72" stroke-opacity="0.5" />
+                <!-- Moño -->
+                <path d="M27 20 L37 24 L37 16 Z" fill="currentColor" fill-opacity="0.85" stroke="none" />
+                <path d="M37 20 L27 24 L27 16 Z" fill="currentColor" fill-opacity="0.85" stroke="none" />
+              </svg>
+              <span class="text-[10px] tracking-[0.2em] uppercase text-oliva-500">Traje / Smoking</span>
+            </div>
+          </div>
+
+          <h3 class="font-serif-luxury text-2xl sm:text-3xl text-carbon-800 mb-3">Formal Riguroso</h3>
+          <p class="text-sm text-carbon-700/80 max-w-xl mx-auto leading-relaxed mb-8">
+            Mujeres: Vestido largo de noche. Hombres: Traje oscuro o smoking. Por favor reservar el color blanco y marfil exclusivamente para la novia.
+          </p>
+
+          <p class="text-[11px] tracking-[0.25em] uppercase text-oliva-500 mb-4">Paleta de colores sugerida</p>
+          <div id="dresscode-palette" class="flex flex-wrap items-center justify-center gap-4"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. RECOMENDACIONES DE HOSPEDAJE -->
+    <section class="py-20 px-6 bg-crema-100/70">
+      <div class="max-w-5xl mx-auto">
+        <div class="text-center mb-14">
+          <span class="text-[11px] tracking-[0.3em] uppercase text-champagne-500 font-medium">Para nuestros invitados foráneos</span>
+          <h2 class="font-serif-luxury text-3xl sm:text-4xl text-carbon-800 mt-2">Sugerencias de Hospedaje</h2>
+          <div class="divider-gold max-w-[120px] mx-auto mt-4"></div>
+        </div>
+
+        <div id="hotels-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- 6. GALERÍA FOTOGRÁFICA INTERACTIVA (LIGHTBOX) -->
+    <section class="py-20 px-6 bg-crema-50">
+      <div class="max-w-5xl mx-auto">
+        <div class="text-center mb-12">
+          <span class="text-[11px] tracking-[0.3em] uppercase text-champagne-500 font-medium">Nuestros Momentos</span>
+          <h2 class="font-serif-luxury text-3xl sm:text-4xl text-carbon-800 mt-2">Galería Fotográfica</h2>
+          <p class="text-xs text-carbon-700/70 mt-2">Toca cualquier fotografía para ampliarla</p>
+          <div class="divider-gold max-w-[120px] mx-auto mt-4"></div>
+        </div>
+
+        <div id="gallery-grid" class="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-5"></div>
+      </div>
+    </section>
+
+    <!-- 7. SISTEMA DE CONFIRMACIÓN DE ASISTENCIA (RSVP CONECTADO A FIRESTORE) -->
+    <section id="rsvp-section" class="py-24 px-6 bg-carbon-900 text-crema-50 relative overflow-hidden">
+      <div class="absolute top-0 left-0 w-72 h-72 bg-champagne-400/10 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute bottom-0 right-0 w-72 h-72 bg-oliva-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="max-w-xl mx-auto relative z-10">
+        <div class="text-center mb-10">
+          <span class="text-[11px] tracking-[0.3em] uppercase text-champagne-300 font-medium">Confirma tu lugar</span>
+          <h2 class="font-serif-luxury text-3xl sm:text-5xl text-crema-50 mt-2 mb-4">RSVP</h2>
+          <p class="text-xs text-crema-200/75 tracking-wider">
+            Por favor confirma tu asistencia antes del 1 de Noviembre
+          </p>
+        </div>
+
+        <!-- Banner personalizado con límite de pases -->
+        <div class="mb-8 p-5 rounded-2xl bg-white/5 border border-champagne-400/40 text-center">
+          <p class="text-xs uppercase tracking-[0.2em] text-champagne-300 mb-1">Invitación Personal</p>
+          <p class="font-serif-luxury text-xl text-crema-50" id="rsvp-guest-name-display">Estimado Invitado</p>
+          <div class="inline-flex items-center gap-2 mt-3 px-4 py-1.5 rounded-full bg-champagne-400/20 border border-champagne-400/40 text-champagne-300 text-xs font-medium">
+            <i data-lucide="ticket" class="w-3.5 h-3.5"></i>
+            <span id="rsvp-passes-badge">Tienes hasta 2 pases reservados</span>
+          </div>
+        </div>
+
+        <!-- Formulario RSVP (sin buenos deseos) -->
+        <form id="rsvp-form" class="bg-white/5 border border-white/10 rounded-3xl p-6 sm:p-10 backdrop-blur-sm space-y-6">
+          <div>
+            <label for="rsvp-name" class="block text-[11px] tracking-[0.2em] uppercase text-crema-200 mb-2">Nombre completo o Familia *</label>
+            <input type="text" id="rsvp-name" required placeholder="Ej. Familia Pérez López"
+              class="w-full px-4 py-3.5 rounded-xl bg-white/10 border border-white/15 text-crema-50 placeholder-crema-200/40 focus:outline-none focus:border-champagne-400 transition-colors text-sm">
+          </div>
+
+          <div>
+            <label for="rsvp-phone" class="block text-[11px] tracking-[0.2em] uppercase text-crema-200 mb-2">Número de teléfono (WhatsApp) *</label>
+            <input type="tel" id="rsvp-phone" required placeholder="Ej. 443 123 4567"
+              class="w-full px-4 py-3.5 rounded-xl bg-white/10 border border-white/15 text-crema-50 placeholder-crema-200/40 focus:outline-none focus:border-champagne-400 transition-colors text-sm">
+          </div>
+
+          <div>
+            <span class="block text-[11px] tracking-[0.2em] uppercase text-crema-200 mb-3">¿Nos acompañarás? *</span>
+            <div class="grid grid-cols-2 gap-3">
+              <label class="cursor-pointer">
+                <input type="radio" name="attendance" value="confirmado" checked class="peer sr-only" onchange="window.togglePassesField(true)">
+                <div class="py-3.5 px-4 rounded-xl border border-white/20 text-center text-sm transition-all peer-checked:bg-champagne-400 peer-checked:border-champagne-400 peer-checked:text-white text-crema-200 hover:bg-white/5">
+                  Sí, asistiré
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="attendance" value="rechazado" class="peer sr-only" onchange="window.togglePassesField(false)">
+                <div class="py-3.5 px-4 rounded-xl border border-white/20 text-center text-sm transition-all peer-checked:bg-carbon-700 peer-checked:border-crema-300 peer-checked:text-white text-crema-200 hover:bg-white/5">
+                  No podré asistir
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <div id="passes-selector-container">
+            <label for="rsvp-passes" class="block text-[11px] tracking-[0.2em] uppercase text-crema-200 mb-2">
+              Número de personas a confirmar *
+            </label>
+            <select id="rsvp-passes" class="w-full px-4 py-3.5 rounded-xl bg-carbon-800 border border-white/15 text-crema-50 focus:outline-none focus:border-champagne-400 transition-colors text-sm"></select>
+            <p class="text-[11px] text-champagne-300/80 mt-2">
+              Máximo permitido para tu enlace: <strong id="max-passes-text">2</strong> personas.
+            </p>
+          </div>
+
+          <button type="submit" id="rsvp-submit-btn" class="w-full py-4 rounded-full bg-champagne-400 hover:bg-champagne-500 text-white text-xs tracking-[0.25em] uppercase font-medium transition-all shadow-lg flex items-center justify-center gap-2 disabled:opacity-60">
+            <i data-lucide="send" class="w-4 h-4"></i>
+            <span id="rsvp-submit-text">Enviar Confirmación</span>
+          </button>
+        </form>
+
+        <!-- Mensaje de éxito -->
+        <div id="rsvp-success" class="hidden bg-white/10 border border-champagne-400/50 rounded-3xl p-8 text-center">
+          <div class="w-16 h-16 rounded-full bg-champagne-400/20 text-champagne-300 flex items-center justify-center mx-auto mb-4">
+            <i data-lucide="check-circle-2" class="w-9 h-9"></i>
+          </div>
+          <h3 class="font-serif-luxury text-2xl text-crema-50 mb-2">¡Respuesta registrada!</h3>
+          <p id="rsvp-success-detail" class="text-sm text-crema-200/90 leading-relaxed mb-6">
+            Gracias por confirmar tu asistencia. Hemos guardado tu registro exitosamente.
+          </p>
+          <button onclick="window.resetRsvpForm()" class="px-6 py-2.5 rounded-full border border-champagne-400/60 text-champagne-300 hover:bg-champagne-400 hover:text-white text-xs tracking-widest uppercase transition-all">
+            Nueva respuesta
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER (Sin ningún botón ni acceso al panel) -->
+    <footer class="py-10 px-6 bg-carbon-900 border-t border-white/10 text-center">
+      <p class="font-serif-luxury text-xl text-champagne-300 mb-2">Omar &amp; Liz</p>
+      <p class="text-[11px] tracking-[0.2em] uppercase text-crema-200/50">Te esperamos para celebrar juntos</p>
+    </footer>
+  </main>
+
+  <!-- ========================================================================= -->
+  <!-- VISTA 2: PANEL DE ANFITRIÓN (SOLO CON ?view=admin + PIN)                  -->
+  <!-- ========================================================================= -->
+  <section id="admin-view" class="hidden min-h-screen bg-crema-100 py-10 px-4 sm:px-6 lg:px-8">
+
+    <!-- Pantalla de acceso con PIN -->
+    <div id="admin-pin-gate" class="max-w-md mx-auto mt-16 bg-white rounded-3xl p-8 border border-crema-200 shadow-lg text-center">
+      <div class="w-14 h-14 rounded-full bg-champagne-400/15 text-champagne-600 flex items-center justify-center mx-auto mb-5">
+        <i data-lucide="lock" class="w-6 h-6"></i>
+      </div>
+      <h1 class="font-serif-luxury text-2xl text-carbon-900 mb-2">Acceso de Anfitrión</h1>
+      <p class="text-xs text-carbon-700/75 mb-6">Ingresa el PIN para administrar la boda de Omar &amp; Liz.</p>
+      <form id="admin-pin-form" class="space-y-4">
+        <input type="password" id="admin-pin-input" maxlength="10" placeholder="PIN de acceso"
+          class="w-full px-4 py-3 rounded-xl border border-crema-300 bg-crema-50 text-center text-lg tracking-[0.4em] focus:outline-none focus:border-champagne-500">
+        <p id="admin-pin-error" class="hidden text-xs text-rose-600 font-medium">PIN incorrecto. Intenta nuevamente.</p>
+        <button type="submit" class="w-full py-3.5 rounded-full bg-carbon-900 hover:bg-carbon-800 text-crema-50 text-xs tracking-[0.2em] uppercase font-medium transition-all">
+          Entrar al Panel
+        </button>
+      </form>
+    </div>
+
+    <!-- Contenido del Panel (desbloqueado) -->
+    <div id="admin-dashboard" class="hidden max-w-6xl mx-auto space-y-8">
+      <!-- Encabezado -->
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-crema-300 pb-6">
+        <div>
+          <span class="text-[11px] tracking-[0.25em] uppercase text-champagne-600 font-semibold">Administración · Boda Omar &amp; Liz</span>
+          <h1 class="font-serif-luxury text-3xl sm:text-4xl text-carbon-900 mt-1">Panel de Anfitrión</h1>
+          <p class="text-sm text-carbon-700/80 mt-1">Genera enlaces con pases limitados y monitorea las confirmaciones en Firestore.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="db-status-badge" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-medium bg-emerald-100 text-emerald-800 border border-emerald-300">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            Conectando a Firestore...
+          </span>
+          <button onclick="window.openDriveModal()" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-carbon-800 hover:bg-carbon-900 text-crema-50 text-xs tracking-wider uppercase transition-all">
+            <i data-lucide="image" class="w-3.5 h-3.5 text-champagne-400"></i>
+            Conversor Drive
+          </button>
+          <a href="?" class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-crema-300 bg-white hover:bg-crema-200 text-carbon-800 text-xs tracking-wider uppercase transition-all">
+            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            Ver Invitación
+          </a>
+        </div>
+      </div>
+
+      <!-- Aviso si Firestore bloquea por reglas de seguridad -->
+      <div id="firestore-warning" class="hidden p-4 rounded-2xl bg-amber-50 border border-amber-300 text-amber-900 text-xs leading-relaxed">
+        <strong>Aviso de Firestore:</strong> <span id="firestore-warning-text">No se pudo leer/escribir en la colección <code>confirmaciones</code>. Verifica las reglas de seguridad en tu consola de Firebase.</span>
+      </div>
+
+      <!-- Tarjetas de Resumen -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white rounded-2xl p-5 border border-crema-200 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-[11px] tracking-wider uppercase text-carbon-700/70 font-medium">Confirmados</span>
+            <i data-lucide="user-check" class="w-4 h-4 text-oliva-500"></i>
+          </div>
+          <p id="stat-confirmed-groups" class="font-serif-luxury text-3xl text-carbon-900">0</p>
+          <span class="text-[11px] text-oliva-500">Invitaciones / familias</span>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 border border-crema-200 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-[11px] tracking-wider uppercase text-carbon-700/70 font-medium">Personas Totales</span>
+            <i data-lucide="users" class="w-4 h-4 text-champagne-500"></i>
+          </div>
+          <p id="stat-total-people" class="font-serif-luxury text-3xl text-champagne-600">0</p>
+          <span class="text-[11px] text-champagne-600">Lugares reservados</span>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 border border-crema-200 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-[11px] tracking-wider uppercase text-carbon-700/70 font-medium">Rechazados</span>
+            <i data-lucide="user-x" class="w-4 h-4 text-rose-400"></i>
+          </div>
+          <p id="stat-declined" class="font-serif-luxury text-3xl text-carbon-900">0</p>
+          <span class="text-[11px] text-carbon-700/60">No podrán asistir</span>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 border border-crema-200 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-[11px] tracking-wider uppercase text-carbon-700/70 font-medium">Respuestas</span>
+            <i data-lucide="mail-check" class="w-4 h-4 text-carbon-700"></i>
+          </div>
+          <p id="stat-total-responses" class="font-serif-luxury text-3xl text-carbon-900">0</p>
+          <span class="text-[11px] text-carbon-700/60">Registros en total</span>
+        </div>
+      </div>
+
+      <!-- Generador de Enlaces Personalizados -->
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-crema-200 shadow-sm">
+        <div class="flex items-center gap-3 mb-6">
+          <div class="w-10 h-10 rounded-full bg-champagne-400/15 text-champagne-600 flex items-center justify-center">
+            <i data-lucide="link" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h2 class="font-serif-luxury text-2xl text-carbon-900">Generador de Enlaces Personalizados</h2>
+            <p class="text-xs text-carbon-700/75">Crea un enlace único para cada invitado con su límite de pases.</p>
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-12 gap-4 items-end">
+          <div class="md:col-span-7">
+            <label class="block text-[11px] uppercase tracking-wider text-carbon-700 mb-1.5 font-medium">Nombre del Invitado / Familia</label>
+            <input type="text" id="gen-guest-name" placeholder="Ej. Familia Pérez Gómez" oninput="window.generateLink()"
+              class="w-full px-4 py-3 rounded-xl border border-crema-300 bg-crema-50 text-sm focus:outline-none focus:border-champagne-500">
+          </div>
+
+          <div class="md:col-span-3">
+            <label class="block text-[11px] uppercase tracking-wider text-carbon-700 mb-1.5 font-medium">Pases Máximos</label>
+            <select id="gen-passes" onchange="window.generateLink()"
+              class="w-full px-4 py-3 rounded-xl border border-crema-300 bg-crema-50 text-sm focus:outline-none focus:border-champagne-500">
+              <option value="1">1 pase</option>
+              <option value="2" selected>2 pases</option>
+              <option value="3">3 pases</option>
+              <option value="4">4 pases</option>
+              <option value="5">5 pases</option>
+              <option value="6">6 pases</option>
+              <option value="7">7 pases</option>
+              <option value="8">8 pases</option>
+              <option value="9">9 pases</option>
+              <option value="10">10 pases</option>
+            </select>
+          </div>
+
+          <div class="md:col-span-2">
+            <button onclick="window.copyGeneratedLink()" class="w-full py-3 px-4 rounded-xl bg-champagne-400 hover:bg-champagne-500 text-white text-xs tracking-wider uppercase font-medium transition-all flex items-center justify-center gap-2">
+              <i data-lucide="copy" class="w-4 h-4"></i>
+              Copiar
+            </button>
+          </div>
+        </div>
+
+        <div class="mt-6 grid md:grid-cols-2 gap-4">
+          <div class="p-4 rounded-2xl bg-crema-50 border border-crema-200">
+            <p class="text-[10px] uppercase tracking-widest text-oliva-500 font-semibold mb-2">Enlace generado</p>
+            <input type="text" id="gen-result-url" readonly class="w-full text-xs text-carbon-800 bg-white border border-crema-300 rounded-lg px-3 py-2.5 font-mono select-all">
+          </div>
+
+          <div class="p-4 rounded-2xl bg-[#EBF7EE] border border-[#CBE6D3]">
+            <div class="flex items-center justify-between mb-2">
+              <p class="text-[10px] uppercase tracking-widest text-emerald-700 font-semibold">Vista previa para WhatsApp</p>
+              <button onclick="window.copyWhatsAppMessage()" class="text-[11px] font-medium text-emerald-800 hover:underline flex items-center gap-1">
+                <i data-lucide="copy" class="w-3 h-3"></i> Copiar mensaje
+              </button>
+            </div>
+            <p id="gen-whatsapp-preview" class="text-xs text-emerald-950/90 leading-relaxed whitespace-pre-line"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabla de Confirmaciones desde Firestore -->
+      <div class="bg-white rounded-3xl border border-crema-200 shadow-sm overflow-hidden">
+        <div class="p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-crema-200">
+          <div>
+            <h2 class="font-serif-luxury text-2xl text-carbon-900">Registro de Confirmaciones</h2>
+            <p class="text-xs text-carbon-700/75">Sincronizado en tiempo real con Firebase Firestore.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="relative">
+              <i data-lucide="search" class="w-3.5 h-3.5 text-carbon-700/50 absolute left-3 top-1/2 -translate-y-1/2"></i>
+              <input type="text" id="search-guest" oninput="window.renderRsvpTable()" placeholder="Buscar invitado..."
+                class="pl-8 pr-3 py-2 rounded-full border border-crema-300 bg-crema-50 text-xs focus:outline-none focus:border-champagne-500">
+            </div>
+            <select id="filter-status" onchange="window.renderRsvpTable()" class="px-3.5 py-2 rounded-full border border-crema-300 bg-crema-50 text-xs focus:outline-none">
+              <option value="todos">Todos los estados</option>
+              <option value="confirmado">Solo Confirmados</option>
+              <option value="rechazado">Solo Rechazados</option>
+            </select>
+            <button onclick="window.exportCSV()" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-oliva-500 hover:bg-oliva-600 text-white text-xs tracking-wider uppercase transition-all">
+              <i data-lucide="download" class="w-3.5 h-3.5"></i>
+              Exportar CSV
+            </button>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse min-w-[680px]">
+            <thead>
+              <tr class="bg-crema-50 text-[11px] uppercase tracking-wider text-carbon-700/80 border-b border-crema-200">
+                <th class="py-3.5 px-6 font-semibold">Invitado / Familia</th>
+                <th class="py-3.5 px-4 font-semibold">Teléfono</th>
+                <th class="py-3.5 px-4 font-semibold">Estado</th>
+                <th class="py-3.5 px-4 font-semibold text-center">Pases (Confirmados / Máx)</th>
+                <th class="py-3.5 px-4 font-semibold">Fecha</th>
+                <th class="py-3.5 px-4 font-semibold text-right">Acción</th>
+              </tr>
+            </thead>
+            <tbody id="rsvp-table-body" class="divide-y divide-crema-200 text-sm"></tbody>
+          </table>
+        </div>
+        <div id="table-empty-state" class="hidden py-12 text-center text-carbon-700/60 text-sm">
+          Aún no hay confirmaciones registradas para este filtro.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MODAL: LIGHTBOX DE GALERÍA ==================== -->
+  <div id="lightbox-modal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4" onclick="window.closeLightbox()">
+    <button onclick="window.closeLightbox()" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors">
+      <i data-lucide="x" class="w-6 h-6"></i>
+    </button>
+    <img id="lightbox-img" src="" alt="Fotografía ampliada" class="max-h-[88vh] max-w-full rounded-2xl shadow-2xl object-contain" onclick="event.stopPropagation()">
+  </div>
+
+  <!-- ==================== MODAL: CONVERSOR DE GOOGLE DRIVE ==================== -->
+  <div id="drive-modal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4" onclick="window.closeDriveModal()">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative" onclick="event.stopPropagation()">
+      <button onclick="window.closeDriveModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-crema-100 hover:bg-crema-200 text-carbon-800 flex items-center justify-center">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <h3 class="font-serif-luxury text-2xl text-carbon-900 mb-1">Conversor de Google Drive</h3>
+      <p class="text-xs text-carbon-700/75 mb-5">Pega el enlace compartido de tu fotografía (configurada como <em>"Cualquier persona con el enlace"</em>) para obtener una URL directa.</p>
+      <div class="flex flex-col sm:flex-row gap-2">
+        <input type="text" id="drive-input" placeholder="https://drive.google.com/file/d/TU_ID/view?usp=sharing"
+          class="flex-1 px-3 py-2.5 rounded-xl border border-crema-300 bg-crema-50 text-xs focus:outline-none focus:border-champagne-500">
+        <button onclick="window.convertDriveLink()" class="px-4 py-2.5 rounded-xl bg-champagne-400 hover:bg-champagne-500 text-white text-xs font-medium uppercase tracking-wider">
+          Convertir
+        </button>
+      </div>
+      <div id="drive-output-container" class="hidden mt-4 flex items-center gap-2">
+        <input type="text" id="drive-output" readonly class="flex-1 px-3 py-2 rounded-lg bg-crema-50 border border-oliva-300 text-xs font-mono text-oliva-600">
+        <button onclick="window.copyTextById('drive-output', 'Enlace directo copiado')" class="px-3 py-2 rounded-lg bg-oliva-500 text-white text-xs">Copiar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- MÓDULO PRINCIPAL: FIREBASE FIRESTORE v10+ & LÓGICA DE LA BODA             -->
+  <!-- ========================================================================= -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      onSnapshot,
+      deleteDoc,
+      doc,
+      serverTimestamp,
+      query,
+      orderBy
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    // Configuración real de Firebase proporcionada
+    const firebaseConfig = {
+      apiKey: "AIzaSyA0IsxzNpOpKzeIHIF7gRJvXpHLydEfF8I",
+      authDomain: "omar-y-liz.firebaseapp.com",
+      projectId: "omar-y-liz",
+      storageBucket: "omar-y-liz.firebasestorage.app",
+      messagingSenderId: "476419024719",
+      appId: "1:476419024719:web:bd34df5d8940bf4629c73a"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const confirmacionesRef = collection(db, "confirmaciones");
+
+    // PIN configurable para el Panel de Anfitrión (?view=admin)
+    const ADMIN_PIN = "2026";
+
+    // Datos de la boda de Omar & Liz (reemplaza las URLs con tus fotos de Drive o GitHub)
+    const WEDDING_DATA = {
+      targetDate: '2027-11-20T17:00:00',
+      heroImage: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1600&q=80',
+      editorialPhoto1: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1600&q=80',
+      palette: [
+        { name: 'Champagne', hex: '#C5A059' },
+        { name: 'Oliva Suave', hex: '#5B6652' },
+        { name: 'Arena', hex: '#D8C9B0' },
+        { name: 'Carbón', hex: '#2A2825' }
+      ],
+      hotels: [
+        { name: 'Hotel Cantera Diez', price: '$2,400 MXN / noche', distance: 'A 8 min de la ceremonia', url: 'https://maps.google.com/?q=Hotel+Cantera+Diez+Morelia' },
+        { name: 'Casa Grande Morelia', price: '$1,850 MXN / noche', distance: 'A 10 min de la recepción', url: 'https://maps.google.com/?q=Casa+Grande+Morelia' },
+        { name: 'Hotel Boutique Villa Montaña', price: '$3,100 MXN / noche', distance: 'A 12 min de la recepción', url: 'https://maps.google.com/?q=Villa+Montana+Morelia' }
+      ],
+      gallery: [
+        'https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=900&q=80'
+      ]
+    };
+
+    // Estado global
+    let maxPassesAllowed = 2;
+    let urlGuestName = '';
+    let isAdminRoute = false;
+    let allConfirmaciones = [];
+    let unsubscribeSnapshot = null;
+
+    // Leer parámetros de URL (?view=admin, ?invitado=..., ?pases=...)
+    function parseUrlParams() {
+      const params = new URLSearchParams(window.location.search);
+      isAdminRoute = params.get('view') === 'admin';
+
+      const pasesParam = parseInt(params.get('pases'), 10);
+      maxPassesAllowed = (!isNaN(pasesParam) && pasesParam >= 1 && pasesParam <= 20) ? pasesParam : 2;
+
+      const invitadoParam = params.get('invitado');
+      urlGuestName = invitadoParam ? decodeURIComponent(invitadoParam.replace(/\+/g, ' ')) : '';
+    }
+
+    // Renderizar invitación de boda
+    function renderInvitation() {
+      document.getElementById('hero-image').src = WEDDING_DATA.heroImage;
+      document.getElementById('editorial-photo-1').src = WEDDING_DATA.editorialPhoto1;
+
+      const heroBadge = document.getElementById('hero-guest-badge');
+      const heroBadgeText = document.getElementById('hero-guest-badge-text');
+      const rsvpGuestDisplay = document.getElementById('rsvp-guest-name-display');
+      const rsvpNameInput = document.getElementById('rsvp-name');
+
+      if (urlGuestName) {
+        heroBadge.classList.remove('hidden');
+        heroBadgeText.textContent = `${urlGuestName} · ${maxPassesAllowed} ${maxPassesAllowed === 1 ? 'pase' : 'pases'}`;
+        rsvpGuestDisplay.textContent = urlGuestName;
+        rsvpNameInput.value = urlGuestName;
+      }
+
+      document.getElementById('rsvp-passes-badge').textContent =
+        `Tienes hasta ${maxPassesAllowed} ${maxPassesAllowed === 1 ? 'pase reservado' : 'pases reservados'}`;
+      document.getElementById('max-passes-text').textContent = maxPassesAllowed;
+
+      const passesSelect = document.getElementById('rsvp-passes');
+      passesSelect.innerHTML = '';
+      for (let i = 1; i <= maxPassesAllowed; i++) {
+        const opt = document.createElement('option');
+        opt.value = i;
+        opt.textContent = i === 1 ? '1 persona' : `${i} personas`;
+        if (i === maxPassesAllowed) opt.selected = true;
+        passesSelect.appendChild(opt);
+      }
+
+      document.getElementById('dresscode-palette').innerHTML = WEDDING_DATA.palette.map(c => `
+        <div class="flex flex-col items-center gap-1.5">
+          <div class="w-11 h-11 rounded-full border-2 border-crema-200 shadow-inner" style="background-color: ${c.hex}"></div>
+          <span class="text-[11px] text-carbon-700">${c.name}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('hotels-grid').innerHTML = WEDDING_DATA.hotels.map(h => `
+        <div class="bg-white rounded-2xl p-6 border border-crema-200 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-2 text-champagne-500 mb-3">
+              <i data-lucide="hotel" class="w-5 h-5"></i>
+              <span class="text-[11px] uppercase tracking-wider font-medium">${h.distance}</span>
+            </div>
+            <h3 class="font-serif-luxury text-xl text-carbon-800 mb-1">${h.name}</h3>
+            <p class="text-sm text-oliva-600 font-medium mb-5">Desde ${h.price}</p>
+          </div>
+          <a href="${h.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs uppercase tracking-widest text-carbon-800 hover:text-champagne-600 font-medium transition-colors">
+            Ver ubicación <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+          </a>
+        </div>
+      `).join('');
+
+      document.getElementById('gallery-grid').innerHTML = WEDDING_DATA.gallery.map(img => `
+        <button onclick="window.openLightbox('${img}')" class="group relative rounded-2xl overflow-hidden aspect-[4/5] bg-crema-200 focus:outline-none">
+          <img src="${img}" alt="Foto de galería" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://placehold.co/600x750/EFE8D8/8F6C2E?text=Foto'">
+          <div class="absolute inset-0 bg-carbon-900/0 group-hover:bg-carbon-900/20 transition-colors flex items-center justify-center">
+            <i data-lucide="zoom-in" class="w-6 h-6 text-white opacity-0 group-hover:opacity-100 transition-opacity"></i>
+          </div>
+        </button>
+      `).join('');
+
+      startCountdown(WEDDING_DATA.targetDate);
+      lucide.createIcons();
+    }
+
+    // Cuenta regresiva
+    function startCountdown(targetDateStr) {
+      const target = new Date(targetDateStr).getTime();
+      function update() {
+        const diff = target - Date.now();
+        if (diff <= 0) return;
+        document.getElementById('cd-days').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+        document.getElementById('cd-hours').textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
+        document.getElementById('cd-minutes').textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+        document.getElementById('cd-seconds').textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+      }
+      update();
+      setInterval(update, 1000);
+    }
+
+    // Escuchar confirmaciones en tiempo real desde Firestore
+    function listenToFirestore() {
+      if (unsubscribeSnapshot) unsubscribeSnapshot();
+      const q = query(confirmacionesRef, orderBy("fechaRegistro", "desc"));
+      const badge = document.getElementById('db-status-badge');
+      const warning = document.getElementById('firestore-warning');
+
+      unsubscribeSnapshot = onSnapshot(q, (snapshot) => {
+        allConfirmaciones = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+        badge.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-medium bg-emerald-100 text-emerald-800 border border-emerald-300';
+        badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-500"></span> Firestore en vivo';
+        warning.classList.add('hidden');
+        window.renderRsvpTable();
+      }, (error) => {
+        console.error("Error Firestore:", error);
+        badge.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-medium bg-rose-100 text-rose-800 border border-rose-300';
+        badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-rose-500"></span> Error de conexión';
+        warning.classList.remove('hidden');
+        document.getElementById('firestore-warning-text').textContent =
+          `No se pudo leer la colección "confirmaciones" (${error.code || error.message}). Revisa las reglas de seguridad en Firebase Console.`;
+      });
+    }
+
+    // Envío del formulario RSVP a Firestore
+    document.getElementById('rsvp-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('rsvp-submit-btn');
+      const btnText = document.getElementById('rsvp-submit-text');
+      const guestName = document.getElementById('rsvp-name').value.trim();
+      const phone = document.getElementById('rsvp-phone').value.trim();
+      const status = document.querySelector('input[name="attendance"]:checked').value;
+      const passesUsed = status === 'confirmado'
+        ? Math.min(parseInt(document.getElementById('rsvp-passes').value, 10) || 1, maxPassesAllowed)
+        : 0;
+
+      btn.disabled = true;
+      btnText.textContent = 'Guardando...';
+
+      try {
+        await addDoc(confirmacionesRef, {
+          invitado: guestName,
+          telefono: phone,
+          estado: status,
+          pasesConfirmados: passesUsed,
+          pasesMaximos: maxPassesAllowed,
+          fechaRegistro: serverTimestamp()
+        });
+
+        document.getElementById('rsvp-form').classList.add('hidden');
+        document.getElementById('rsvp-success').classList.remove('hidden');
+        document.getElementById('rsvp-success-detail').textContent = status === 'confirmado'
+          ? `¡Gracias, ${guestName}! Hemos reservado ${passesUsed} ${passesUsed === 1 ? 'lugar' : 'lugares'} para ti.`
+          : `Gracias por avisarnos, ${guestName}. Sentiremos mucho tu ausencia.`;
+        showToast('Confirmación registrada en Firestore.', 'success');
+      } catch (err) {
+        console.error("Error al guardar RSVP:", err);
+        showToast('No se pudo guardar tu respuesta. Intenta más tarde.', 'error');
+      } finally {
+        btn.disabled = false;
+        btnText.textContent = 'Enviar Confirmación';
+      }
+    });
+
+    // Acceso con PIN al panel de anfitrión
+    document.getElementById('admin-pin-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const entered = document.getElementById('admin-pin-input').value.trim();
+      if (entered === ADMIN_PIN) {
+        document.getElementById('admin-pin-gate').classList.add('hidden');
+        document.getElementById('admin-dashboard').classList.remove('hidden');
+        window.generateLink();
+        listenToFirestore();
+        lucide.createIcons();
+      } else {
+        document.getElementById('admin-pin-error').classList.remove('hidden');
+      }
+    });
+
+    // Funciones expuestas a window para los eventos inline
+    window.togglePassesField = (show) => {
+      document.getElementById('passes-selector-container').style.display = show ? 'block' : 'none';
+    };
+
+    window.resetRsvpForm = () => {
+      document.getElementById('rsvp-success').classList.add('hidden');
+      document.getElementById('rsvp-form').classList.remove('hidden');
+    };
+
+    window.generateLink = () => {
+      const name = document.getElementById('gen-guest-name').value.trim() || 'Familia Invitada';
+      const passes = document.getElementById('gen-passes').value;
+      const baseUrl = window.location.href.split('?')[0];
+      const url = `${baseUrl}?invitado=${encodeURIComponent(name)}&pases=${passes}`;
+
+      document.getElementById('gen-result-url').value = url;
+      document.getElementById('gen-whatsapp-preview').textContent =
+        `¡Hola ${name}! ✨\nCon mucha alegría te invitamos a nuestra boda (Omar & Liz).\n\nHemos reservado hasta ${passes} ${passes === '1' ? 'pase' : 'pases'} para ti.\nAquí puedes ver todos los detalles y confirmar tu asistencia:\n${url}`;
+    };
+
+    window.copyGeneratedLink = () => window.copyTextById('gen-result-url', 'Enlace personalizado copiado');
+    window.copyWhatsAppMessage = () => copyPlainText(document.getElementById('gen-whatsapp-preview').textContent, 'Mensaje para WhatsApp copiado');
+
+    window.renderRsvpTable = () => {
+      const search = (document.getElementById('search-guest').value || '').toLowerCase().trim();
+      const statusFilter = document.getElementById('filter-status').value;
+
+      const filtered = allConfirmaciones.filter(r => {
+        const matchStatus = statusFilter === 'todos' || r.estado === statusFilter;
+        const matchName = (r.invitado || '').toLowerCase().includes(search) || (r.telefono || '').toLowerCase().includes(search);
+        return matchStatus && matchName;
+      });
+
+      const confirmed = allConfirmaciones.filter(r => r.estado === 'confirmado');
+      const declined = allConfirmaciones.filter(r => r.estado === 'rechazado');
+      const totalPeople = confirmed.reduce((sum, r) => sum + (Number(r.pasesConfirmados) || 0), 0);
+
+      document.getElementById('stat-confirmed-groups').textContent = confirmed.length;
+      document.getElementById('stat-total-people').textContent = totalPeople;
+      document.getElementById('stat-declined').textContent = declined.length;
+      document.getElementById('stat-total-responses').textContent = allConfirmaciones.length;
+
+      const tbody = document.getElementById('rsvp-table-body');
+      const empty = document.getElementById('table-empty-state');
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+
+      empty.classList.add('hidden');
+      tbody.innerHTML = filtered.map(r => {
+        const badge = r.estado === 'confirmado'
+          ? '<span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-medium bg-emerald-100 text-emerald-800">Confirmado</span>'
+          : '<span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-medium bg-rose-100 text-rose-800">Rechazado</span>';
+
+        const dateStr = r.fechaRegistro && r.fechaRegistro.toDate
+          ? r.fechaRegistro.toDate().toLocaleDateString('es-MX', { day: '2-digit', month: 'short', year: 'numeric' })
+          : 'Reciente';
+
+        return `
+          <tr class="hover:bg-crema-50/70 transition-colors">
+            <td class="py-4 px-6 font-medium text-carbon-900">${escapeHtml(r.invitado || '')}</td>
+            <td class="py-4 px-4 text-carbon-700 font-mono text-xs">${escapeHtml(r.telefono || '')}</td>
+            <td class="py-4 px-4">${badge}</td>
+            <td class="py-4 px-4 text-center font-semibold text-carbon-800">${r.pasesConfirmados ?? 0} / ${r.pasesMaximos ?? 0}</td>
+            <td class="py-4 px-4 text-xs text-carbon-700/75">${dateStr}</td>
+            <td class="py-4 px-4 text-right">
+              <button onclick="window.deleteRsvp('${r.id}')" class="text-rose-400 hover:text-rose-600 p-1.5 rounded-lg hover:bg-rose-50 transition-colors" title="Eliminar registro">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+    };
+
+    window.deleteRsvp = async (id) => {
+      try {
+        await deleteDoc(doc(db, "confirmaciones", id));
+        showToast('Registro eliminado de Firestore.', 'success');
+      } catch (err) {
+        console.error(err);
+        showToast('No se pudo eliminar el registro.', 'error');
+      }
+    };
+
+    window.exportCSV = () => {
+      if (allConfirmaciones.length === 0) {
+        showToast('No hay datos para exportar.', 'error');
+        return;
+      }
+      const headers = ['Invitado', 'Teléfono', 'Estado', 'Pases Confirmados', 'Pases Máximos', 'Fecha'];
+      const rows = allConfirmaciones.map(r => {
+        const d = r.fechaRegistro && r.fechaRegistro.toDate ? r.fechaRegistro.toDate().toLocaleString('es-MX') : '';
+        return [
+          `"${(r.invitado || '').replace(/"/g, '""')}"`,
+          `"${(r.telefono || '').replace(/"/g, '""')}"`,
+          r.estado || '',
+          r.pasesConfirmados ?? 0,
+          r.pasesMaximos ?? 0,
+          `"${d}"`
+        ];
+      });
+      const csv = 'data:text/csv;charset=utf-8,' + [headers.join(','), ...rows.map(e => e.join(','))].join('\n');
+      const a = document.createElement('a');
+      a.href = encodeURI(csv);
+      a.download = `confirmaciones_omar_y_liz_${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      showToast('Archivo CSV descargado.', 'success');
+    };
+
+    window.openLightbox = (src) => {
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-modal').classList.remove('hidden');
+    };
+    window.closeLightbox = () => document.getElementById('lightbox-modal').classList.add('hidden');
+    window.openDriveModal = () => document.getElementById('drive-modal').classList.remove('hidden');
+    window.closeDriveModal = () => document.getElementById('drive-modal').classList.add('hidden');
+
+    window.convertDriveLink = () => {
+      const input = document.getElementById('drive-input').value.trim();
+      const match = input.match(/\/d\/([a-zA-Z0-9_-]+)/) || input.match(/id=([a-zA-Z0-9_-]+)/);
+      if (!match || !match[1]) {
+        showToast('Enlace de Google Drive inválido.', 'error');
+        return;
+      }
+      document.getElementById('drive-output').value = `https://drive.google.com/thumbnail?id=${match[1]}&sz=w1600`;
+      document.getElementById('drive-output-container').classList.remove('hidden');
+      showToast('Enlace convertido correctamente.', 'success');
+    };
+
+    window.copyTextById = (id, msg) => {
+      const el = document.getElementById(id);
+      el.select();
+      el.setSelectionRange(0, 99999);
+      document.execCommand('copy');
+      showToast(msg, 'success');
+    };
+
+    function copyPlainText(text, msg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast(msg, 'success');
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const colors = {
+        success: 'bg-carbon-900 border-champagne-400 text-crema-50',
+        error: 'bg-rose-900 border-rose-400 text-white',
+        info: 'bg-carbon-800 border-crema-300 text-crema-50'
+      };
+      toast.className = `pointer-events-auto px-4 py-3 rounded-2xl border shadow-xl text-xs font-medium flex items-center gap-2 ${colors[type] || colors.info}`;
+      toast.innerHTML = `<i data-lucide="check" class="w-4 h-4 text-champagne-400 shrink-0"></i><span>${escapeHtml(message)}</span>`;
+      container.appendChild(toast);
+      lucide.createIcons();
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.3s ease';
+        setTimeout(() => toast.remove(), 300);
+      }, 3000);
+    }
+
+    // Inicialización
+    parseUrlParams();
+    if (isAdminRoute) {
+      document.getElementById('invitation-view').classList.add('hidden');
+      document.getElementById('admin-view').classList.remove('hidden');
+    } else {
+      renderInvitation();
+    }
+    lucide.createIcons();
+  </script>
+</body>
+</html>
