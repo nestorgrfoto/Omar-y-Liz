@@ -22,27 +22,27 @@
         extend: {
           colors: {
             crema: {
-              50: '#FDFBF7',
-              100: '#F7F3EB',
-              200: '#EFE8D8',
-              300: '#E2D6BC',
+              50: '#F7F4D5',
+              100: '#EADFC6',
+              200: '#D9C9A8',
+              300: '#C2B08A',
             },
             champagne: {
-              300: '#DEC592',
-              400: '#C5A059',
-              500: '#B08A43',
-              600: '#8F6C2E',
+              300: '#A9C78A',
+              400: '#839958',
+              500: '#6B8A45',
+              600: '#4E8F6F',
             },
             oliva: {
-              300: '#9BA692',
-              400: '#76826C',
-              500: '#5B6652',
-              600: '#464F3F',
+              300: '#8FB99A',
+              400: '#6B8A45',
+              500: '#2E6B4F',
+              600: '#1B4D37',
             },
             carbon: {
-              700: '#3D3B38',
-              800: '#2A2825',
-              900: '#1A1917',
+              700: '#2E6B4F',
+              800: '#1B4D37',
+              900: '#0A3323',
             }
           },
           fontFamily: {
@@ -57,8 +57,8 @@
 
   <style>
     body {
-      background-color: #FDFBF7;
-      color: #2A2825;
+      background-color: #F7F4D5;
+      color: #0A3323;
       font-family: 'Montserrat', sans-serif;
     }
 
@@ -72,7 +72,7 @@
 
     .divider-gold {
       height: 1px;
-      background: linear-gradient(90deg, rgba(197,160,89,0) 0%, rgba(197,160,89,0.75) 50%, rgba(197,160,89,0) 100%);
+      background: linear-gradient(90deg, rgba(131,153,88,0) 0%, rgba(131,153,88,0.85) 50%, rgba(131,153,88,0) 100%);
     }
 
     @keyframes fadeUp {
@@ -93,7 +93,7 @@
 
     .modal-backdrop {
       backdrop-filter: blur(6px);
-      background-color: rgba(26, 25, 23, 0.75);
+      background-color: rgba(10, 51, 35, 0.8);
     }
   </style>
 </head>
@@ -109,8 +109,7 @@
 
     <!-- 1. PORTADA HERO EDITORIAL -->
     <header class="relative w-full min-h-[100svh] flex items-center justify-center overflow-hidden bg-carbon-900">
-      <img id="hero-image" src="" alt="Omar y Liz" class="absolute inset-0 w-full h-full object-cover hero-bg-zoom opacity-75" onerror="this.src='https://placehold.co/1200x1600/2A2825/C5A059?text=Omar+%26+Liz'">
-      <div class="absolute inset-0 bg-gradient-to-b from-carbon-900/55 via-carbon-900/25 to-carbon-900/80"></div>
+      <img id="hero-image" src="https://drive.google.com/thumbnail?id=1Dg5BpM_VZXAKXNQBXoKMjETTPKZxY9KY&sz=w1600" alt="Omar y Liz" class="absolute inset-0 w-full h-full object-cover hero-bg-zoom" onerror="if(this.src.indexOf('lh3.googleusercontent.com')===-1){this.src='https://lh3.googleusercontent.com/d/1Dg5BpM_VZXAKXNQBXoKMjETTPKZxY9KY';}else{this.src='https://placehold.co/1200x1600/2A2825/C5A059?text=Omar+%26+Liz';}">
 
       <div class="relative z-10 text-center px-6 max-w-3xl mx-auto animate-fade-up">
         <p class="text-champagne-300 text-xs sm:text-sm tracking-[0.35em] uppercase mb-4 font-light">
@@ -186,7 +185,7 @@
     <!-- FOTOGRAFÍA EDITORIAL INTERCALADA -->
     <section class="w-full max-w-5xl mx-auto px-4 sm:px-6 pb-20">
       <div class="relative rounded-3xl overflow-hidden shadow-xl aspect-[16/10] sm:aspect-[21/9]">
-        <img id="editorial-photo-1" src="" alt="Fotografía destacada de Omar y Liz" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/1200x600/EFE8D8/8F6C2E?text=Omar+%26+Liz'">
+        <img id="editorial-photo-1" src="https://drive.google.com/thumbnail?id=1-eLwj0pZHzr_irT0u31pdnqXQ_MHIO0h&sz=w1600" alt="Fotografía destacada de Omar y Liz" class="w-full h-full object-cover" onerror="if(this.src.indexOf('lh3.googleusercontent.com')===-1){this.src='https://lh3.googleusercontent.com/d/1-eLwj0pZHzr_irT0u31pdnqXQ_MHIO0h';}else{this.src='https://placehold.co/1200x600/EFE8D8/8F6C2E?text=Omar+%26+Liz';}">
         <div class="absolute inset-0 bg-gradient-to-t from-carbon-900/50 via-transparent to-transparent flex items-end p-6 sm:p-10">
           <p class="font-editorial italic text-xl sm:text-2xl text-crema-50">
             Un capítulo nuevo comienza junto a las personas que más amamos.
@@ -688,13 +687,13 @@
     // Datos de la boda de Omar & Liz (reemplaza las URLs con tus fotos de Drive o GitHub)
     const WEDDING_DATA = {
       targetDate: '2027-11-20T17:00:00',
-      heroImage: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1600&q=80',
-      editorialPhoto1: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1600&q=80',
+      heroImage: 'https://drive.google.com/thumbnail?id=1Dg5BpM_VZXAKXNQBXoKMjETTPKZxY9KY&sz=w1600',
+      editorialPhoto1: 'https://drive.google.com/thumbnail?id=1-eLwj0pZHzr_irT0u31pdnqXQ_MHIO0h&sz=w1600',
       palette: [
-        { name: 'Champagne', hex: '#C5A059' },
-        { name: 'Oliva Suave', hex: '#5B6652' },
-        { name: 'Arena', hex: '#D8C9B0' },
-        { name: 'Carbón', hex: '#2A2825' }
+        { name: 'Dark Green', hex: '#0A3323' },
+        { name: 'Moss Green', hex: '#839958' },
+        { name: 'Sage', hex: '#8FB99A' },
+        { name: 'Beige', hex: '#F7F4D5' }
       ],
       hotels: [
         { name: 'Hotel Cantera Diez', price: '$2,400 MXN / noche', distance: 'A 8 min de la ceremonia', url: 'https://maps.google.com/?q=Hotel+Cantera+Diez+Morelia' },
@@ -702,12 +701,12 @@
         { name: 'Hotel Boutique Villa Montaña', price: '$3,100 MXN / noche', distance: 'A 12 min de la recepción', url: 'https://maps.google.com/?q=Villa+Montana+Morelia' }
       ],
       gallery: [
-        'https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=900&q=80',
-        'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=900&q=80',
-        'https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=900&q=80',
-        'https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=900&q=80',
-        'https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=900&q=80',
-        'https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=900&q=80'
+        { id: '1OkBYz6QulOBLvaFW4Lp0yYj6ph1CvkoQ', url: 'https://drive.google.com/thumbnail?id=1OkBYz6QulOBLvaFW4Lp0yYj6ph1CvkoQ&sz=w1200' },
+        { id: '1Xt8xEB20vuu3uxJs9PzjeQ9GAi_ml5pg', url: 'https://drive.google.com/thumbnail?id=1Xt8xEB20vuu3uxJs9PzjeQ9GAi_ml5pg&sz=w1200' },
+        { id: '13dMhY07cM52Wum2L4gtf9bBiT7aP-wbk', url: 'https://drive.google.com/thumbnail?id=13dMhY07cM52Wum2L4gtf9bBiT7aP-wbk&sz=w1200' },
+        { id: '1Dg5BpM_VZXAKXNQBXoKMjETTPKZxY9KY', url: 'https://drive.google.com/thumbnail?id=1Dg5BpM_VZXAKXNQBXoKMjETTPKZxY9KY&sz=w1200' },
+        { id: '16-PI_US45Mdsu0FJPbMviEVW7cBpu5xy', url: 'https://drive.google.com/thumbnail?id=16-PI_US45Mdsu0FJPbMviEVW7cBpu5xy&sz=w1200' },
+        { id: '1B5OPp3WpuJaG3Ii0IJUMwZqjTwuJKQli', url: 'https://drive.google.com/thumbnail?id=1B5OPp3WpuJaG3Ii0IJUMwZqjTwuJKQli&sz=w1200' }
       ]
     };
 
@@ -785,10 +784,10 @@
       `).join('');
 
       document.getElementById('gallery-grid').innerHTML = WEDDING_DATA.gallery.map(img => `
-        <button onclick="window.openLightbox('${img}')" class="group relative rounded-2xl overflow-hidden aspect-[4/5] bg-crema-200 focus:outline-none">
-          <img src="${img}" alt="Foto de galería" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://placehold.co/600x750/EFE8D8/8F6C2E?text=Foto'">
-          <div class="absolute inset-0 bg-carbon-900/0 group-hover:bg-carbon-900/20 transition-colors flex items-center justify-center">
-            <i data-lucide="zoom-in" class="w-6 h-6 text-white opacity-0 group-hover:opacity-100 transition-opacity"></i>
+        <button onclick="window.openLightbox('${img.url}')" class="group relative rounded-2xl overflow-hidden aspect-[4/5] bg-crema-200 focus:outline-none">
+          <img src="${img.url}" alt="Foto de galería Omar y Liz" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="if(this.src.indexOf('lh3.googleusercontent.com')===-1){this.src='https://lh3.googleusercontent.com/d/${img.id}';}else{this.src='https://placehold.co/600x750/EFE8D8/8F6C2E?text=Foto';}">
+          <div class="absolute inset-0 flex items-center justify-center">
+            <i data-lucide="zoom-in" class="w-6 h-6 text-white drop-shadow-md opacity-0 group-hover:opacity-100 transition-opacity"></i>
           </div>
         </button>
       `).join('');
